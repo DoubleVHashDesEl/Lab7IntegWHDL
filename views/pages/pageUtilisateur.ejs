@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head') %>
+        <title>Home - RESTful API</title>
+</head>
+
+<body>
+    <header>
+        <%- include('../partials/header') %>
+    </header>
+
+    <main class="container mt-5">
+        <!-- section du message d'accueil -->
+        <div class="jumbotron bg-light text-dark text-center">
+            <h1 class="display-4">Bienvenue, <%= utilisateur.login %>!</h1>
+            <p class="lead">Voici votre message d'accueil:</p>
+            <blockquote class="blockquote">
+                <p class="mb-0"><%= utilisateur.texteAccueil %></p>
+            </blockquote>
+            
+            <div class="mt-4">
+                <form action="/logout" method="POST">
+                    <label>Veuillez vous déconnecter pour quitter, sinon vous aurez un delay de maximum 3min</label>
+                    <div>
+                        <button type="submit" class="btn btn-danger">Déconnexion</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <% if (utilisateur.nivDroits === 3) { %>
+        <div class="jumbotron bg-dark text-white text-center">
+            <h1 class="display-4">Tableau des utilisateurs</h1>
+                <table class="table table-bordered text-white bg-dark">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>login</th>
+                        <th>password</th>
+                        <th>nivDroits</th>
+                        <th>textAccueil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (tabUtilisateurs && tabUtilisateurs.length) { %>
+                        <% tabUtilisateurs.forEach(user => { %>
+                            <tr>
+                                <td><%= user.id %></td>
+                                <td><%= user.login %></td>
+                                <td><%= user.password %></td>
+                                <td><%= user.nivDroits %></td>
+                                <td><%= user.texteAccueil %></td>
+                            </tr>
+                            <% }); %>
+
+                            <% } else { %>
+                            <tr>
+                                <td colspan="4">No items available</td>
+                            </tr>
+                            <% } %>
+                </tbody>
+            </table>
+            <hr class="my-4 bg-white">
+
+        </div>
+        <% } %> <!-- Fin du droit 3 -->
+        
+        <% if (utilisateur.nivDroits >= 1) { %>
+        <!--chengement du message d'accueil personnel-->
+        <form action="/changeMessage" method="POST">
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <textarea name="newMessage" rows="4" class="form-control" placeholder="Changez votre message d'accueil ici..." required></textarea>
+                            <% if (utilisateur.nivDroits >= 3) { %>
+                                <div class="card-body text-center">
+                                    <label for="newMessageDroit3">Modifier le message d'accueil de l'utilisateur:</label>
+                                    <input name="newMessageDroit3" class="form-control" placeholder="Vous par défaut"></input>
+                                </div>
+                            <% } %> <!-- Fin du droit 3 -->
+                            <button type="submit" class="btn btn-primary mt-3">Mettre à jour le message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <% } %> <!-- Fin du droit 1 -->
+        <% if (utilisateur.nivDroits >= 2) { %>
+        <!--chengement du mot de passe personnel-->
+        <form action="/changePassword" method="POST">
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div>
+                                <label for="newPassword">Mot de passe actuel:<%= utilisateur.password %> </label>
+                            </div>
+                            <input type="password" name="newPassword" placeholder="Nouveau Mot de Passe" required>
+                            <% if (utilisateur.nivDroits >= 3) { %>
+                                <div class="card-body text-center">
+                                    <label for="newPasswordDroit3">Modifier le mot de passe de l'utilisateur:</label>
+                                    <input name="newPasswordDroit3" class="form-control" placeholder="Vous par défaut"></input>
+                                </div>
+                            <% } %> <!-- Fin du droit 3 -->
+                            <button type="submit" class="btn btn-danger mt-3">Mettre à jour le mot de passe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <% } %> <!-- Fin du droit 2 -->
+    </main>
+
+    <footer class="mt-5 py-4 bg-light">
+        <%- include('../partials/footer') %>
+    </footer>
+
+</body>
+
+</html>

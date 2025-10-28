@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <%- include('partials/head') %>
+    <title>Error <%= error.status || 500 %></title>
+</head>
+<body>
+    <header>
+        <%- include('partials/header') %>
+    </header>
+    
+    <main class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="error-template">
+                    <div class="text-center mb-4">
+                        <h1 class="display-1 text-danger"><%= error.status || 500 %></h1>
+                        <h2 class="text-danger">Server Error</h2>
+                    </div>
+                    
+                    <div class="alert alert-danger" role="alert">
+                        <h4 class="alert-heading">Something went wrong!</h4>
+                        <p class="mb-0"><%= message %></p>
+                    </div>
+                    
+                    <% if (error.stack && process.env.NODE_ENV === 'development') { %>
+                        <div class="card mt-4">
+                            <div class="card-header">
+                                <h5>Error Details (Development Mode)</h5>
+                            </div>
+                            <div class="card-body">
+                                <pre class="text-danger"><%= error.stack %></pre>
+                            </div>
+                        </div>
+                    <% } %>
+                    
+                    <div class="text-center mt-4">
+                        <a href="/" class="btn btn-primary btn-lg">
+                            <span class="glyphicon glyphicon-home"></span>
+                            Go to Home
+                        </a>
+                        <a href="javascript:history.back()" class="btn btn-secondary btn-lg ml-2">
+                            <span class="glyphicon glyphicon-arrow-left"></span>
+                            Go Back
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="mt-5 py-4 bg-light">
+        <%- include('partials/footer') %>
+    </footer>
+</body>
+</html>

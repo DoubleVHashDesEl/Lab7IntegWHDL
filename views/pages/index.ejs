@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('../partials/head') %>
+        <title>Home - RESTful API</title>
+</head>
+
+<body>
+    <header>
+        <%- include('../partials/header') %>
+    </header>
+
+    <main class="container mt-5">
+        <!-- Hero Section -->
+        <div class="jumbotron bg-dark text-center">
+            <h1 class="display-4 text-white">Veuillez vous identifier</h1>
+            <div class="row mt-5">
+                <form action="/loginAttempt" method="POST">
+                    <div class="col-md-6 mb-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <span class="glyphicon glyphicon-user" style="font-size: 3rem; color: #007bff;"></span>
+                                <input type="text" name="login" placeholder="login" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-6">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <span class="glyphicon glyphicon-cog" style="font-size: 3rem; color: #28a745;"></span>
+                                <input type="text" name="password" placeholder="password" required>
+                                <button type="submit" class="btn btn-danger mt-3">login</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <hr class="my-4 bg-white">
+        </div>
+        <!-- Features Section -->
+
+    </main>
+
+    <footer class="mt-5 py-4 bg-light">
+        <%- include('../partials/footer') %>
+    </footer>
+
+</body>
+
+</html>
